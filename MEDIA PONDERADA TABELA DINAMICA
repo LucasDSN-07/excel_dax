@@ -1,0 +1,23 @@
+= 
+VAR QtdAtual = CALCULATE(SUM(Tabela1[quantidade]))
+
+VAR Numerador = 
+    CALCULATE(
+        SUM(Tabela1[pro]); 
+        FILTER(
+            ALLSELECTED(Tabela1[tempo_tratamento]); 
+            CALCULATE(SUM(Tabela1[quantidade])) >= QtdAtual
+        )
+    )
+
+VAR Denominador = 
+    CALCULATE(
+        SUM(Tabela1[quantidade]); 
+        FILTER(
+            ALLSELECTED(Tabela1[tempo_tratamento]); 
+            CALCULATE(SUM(Tabela1[quantidade])) >= QtdAtual
+        )
+    )
+
+RETURN
+    DIVIDE(Numerador; Denominador)
